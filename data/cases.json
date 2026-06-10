@@ -1,0 +1,310 @@
+[
+  {
+    "id": "C001",
+    "user": {
+      "name": "John Doe",
+      "initials": "JD",
+      "email": "john.d@northbank.co",
+      "country": "United States",
+      "flag": "🇺🇸",
+      "accountAge": "3 yr 2 mo",
+      "customerSince": "Mar 2022"
+    },
+    "riskScore": 82,
+    "riskLevel": "high",
+    "reason": "Unusual location",
+    "reasonDetail": "Login from new device in a region not previously associated with this account.",
+    "status": "Pending",
+    "priority": "high",
+    "flagged": "12 min ago",
+    "transactionAmount": "$4,820.00",
+    "cluster": "F18",
+    "clusterLabel": "F18 · device-shift",
+    "confidence": 0.74,
+    "aiVerdict": "Likely benign — review recommended",
+    "aiVerdictTone": "med",
+    "aiSummary": "New-device login from Lisbon with successful 2FA. Spending pattern within 12-mo norms, but device fingerprint matches three unrelated accounts active in the same 24-hour window.",
+    "sla": "7h 12m",
+    "assignee": null,
+    "queueWait": "14m",
+    "attributes": [
+      { "name": "Geo deviation (Lisbon vs. usual NY)", "value": "+1,240km", "weight": 0.34, "dir": "up" },
+      { "name": "Device first-seen", "value": "today", "weight": 0.22, "dir": "up" },
+      { "name": "2FA completed", "value": "yes", "weight": 0.18, "dir": "down" },
+      { "name": "Velocity vs. 30d avg", "value": "0.7×", "weight": 0.06, "dir": "down" },
+      { "name": "Merchant familiarity", "value": "known", "weight": 0.04, "dir": "down" }
+    ],
+    "activity": [
+      { "time": "14:02", "title": "Card present @ Lisbon, PT", "meta": ["€48.20", "Café Brasileira", "approved"], "flag": false },
+      { "time": "13:51", "title": "Card present @ Lisbon, PT", "meta": ["€124.80", "FNAC", "approved"], "flag": false },
+      { "time": "13:14", "title": "Login — new device (iOS 18, Safari)", "meta": ["IP 185.34.x.x", "2FA ✓"], "flag": true },
+      { "time": "09:30", "title": "Card present @ New York, US", "meta": ["$22.40", "Joe Coffee", "approved"], "flag": false }
+    ],
+    "similar": [
+      { "id": "C0892", "title": "Travel — device shift in Iberia", "outcome": "approved", "outcomeTone": "low" },
+      { "id": "C0741", "title": "EU vacation, new device", "outcome": "approved", "outcomeTone": "low" },
+      { "id": "C0518", "title": "Account takeover via stolen device", "outcome": "rejected", "outcomeTone": "crit" }
+    ]
+  },
+  {
+    "id": "C002",
+    "user": {
+      "name": "Sarah Mendez",
+      "initials": "SM",
+      "email": "s.mendez@vento.io",
+      "country": "Spain",
+      "flag": "🇪🇸",
+      "accountAge": "1 yr 4 mo",
+      "customerSince": "Jan 2024"
+    },
+    "riskScore": 65,
+    "riskLevel": "med",
+    "reason": "Large transaction",
+    "reasonDetail": "Outgoing wire of €18,400 — 9.2× the customer’s 90-day average outgoing.",
+    "status": "Pending",
+    "priority": "med",
+    "flagged": "34 min ago",
+    "transactionAmount": "€18,400.00",
+    "cluster": "F11",
+    "clusterLabel": "F11 · amount-anomaly",
+    "confidence": 0.58,
+    "aiVerdict": "Inconclusive — context required",
+    "aiVerdictTone": "med",
+    "aiSummary": "Large outgoing wire to a previously unseen beneficiary in Andorra. Customer accepted a verification SMS and call. Beneficiary name partially matches a known invoice from sender’s business contacts.",
+    "sla": "4h 02m",
+    "assignee": null,
+    "queueWait": "34m",
+    "attributes": [
+      { "name": "Amount vs. 90d avg", "value": "9.2×", "weight": 0.42, "dir": "up" },
+      { "name": "New beneficiary", "value": "yes", "weight": 0.21, "dir": "up" },
+      { "name": "Verification call", "value": "passed", "weight": 0.16, "dir": "down" },
+      { "name": "Beneficiary country watchlist", "value": "no", "weight": 0.10, "dir": "down" },
+      { "name": "Time-of-day normal", "value": "yes", "weight": 0.05, "dir": "down" }
+    ],
+    "activity": [
+      { "time": "10:14", "title": "Wire initiated — €18,400 → Banca Andorrana", "meta": ["beneficiary: A. Costa SL", "ref: INV-2207"], "flag": true },
+      { "time": "10:11", "title": "Verification call — passed", "meta": ["agent: M. Ruiz", "62s"], "flag": false },
+      { "time": "09:58", "title": "SMS OTP confirmed", "meta": ["device: known"], "flag": false },
+      { "time": "09:42", "title": "Login — usual device", "meta": ["IP 88.14.x.x"], "flag": false }
+    ],
+    "similar": [
+      { "id": "C0664", "title": "Business wire, new vendor", "outcome": "approved", "outcomeTone": "low" },
+      { "id": "C0712", "title": "Large wire to AD — invoice fraud", "outcome": "rejected", "outcomeTone": "crit" }
+    ]
+  },
+  {
+    "id": "C003",
+    "user": {
+      "name": "Alex Krüger",
+      "initials": "AK",
+      "email": "alex.k@fluxlabs.de",
+      "country": "Germany",
+      "flag": "🇩🇪",
+      "accountAge": "2 months",
+      "customerSince": "Apr 2026"
+    },
+    "riskScore": 91,
+    "riskLevel": "crit",
+    "reason": "Suspicious pattern",
+    "reasonDetail": "5 high-value transactions in 24 hours from 3 different IP addresses — matches known fraud cluster F23.",
+    "status": "Urgent",
+    "priority": "urgent",
+    "flagged": "3 min ago",
+    "transactionAmount": "€12,640.00",
+    "cluster": "F23",
+    "clusterLabel": "F23 · burst-multi-IP",
+    "confidence": 0.93,
+    "aiVerdict": "Strongly suspected fraud",
+    "aiVerdictTone": "crit",
+    "aiSummary": "Pattern matches known fraud cluster #F23: rapid high-value spending from a young account across multiple unrelated IPs. Three of five transactions are to merchants frequently used as cash-out vehicles by this cluster.",
+    "sla": "32 min",
+    "assignee": "You",
+    "queueWait": "3m",
+    "attributes": [
+      { "name": "Cluster #F23 match (cosine)", "value": "0.93", "weight": 0.39, "dir": "up" },
+      { "name": "IPs in 24h", "value": "3", "weight": 0.21, "dir": "up" },
+      { "name": "High-value count / 24h", "value": "5", "weight": 0.18, "dir": "up" },
+      { "name": "Account age", "value": "2 mo", "weight": 0.11, "dir": "up" },
+      { "name": "Cash-out merchant ratio", "value": "60%", "weight": 0.08, "dir": "up" },
+      { "name": "Has 2FA enabled", "value": "yes", "weight": 0.03, "dir": "down" }
+    ],
+    "activity": [
+      { "time": "Today 16:42", "title": "Card not present — €3,200", "meta": ["TopUpExpress", "IP 185.227.x.x", "Berlin"], "flag": true },
+      { "time": "Today 14:18", "title": "Card not present — €2,890", "meta": ["GiftCardGlobal", "IP 91.244.x.x", "Frankfurt"], "flag": true },
+      { "time": "Today 11:05", "title": "Card not present — €2,150", "meta": ["CryptoExpress", "IP 185.227.x.x", "Berlin"], "flag": true },
+      { "time": "Today 08:30", "title": "Card not present — €1,900", "meta": ["GameKeys24", "IP 5.62.x.x", "Munich"], "flag": true },
+      { "time": "Yesterday 23:14", "title": "Card not present — €2,500", "meta": ["TopUpExpress", "IP 91.244.x.x", "Frankfurt"], "flag": true },
+      { "time": "Yesterday 18:20", "title": "Login — new device", "meta": ["Android 13", "IP 91.244.x.x"], "flag": false }
+    ],
+    "similar": [
+      { "id": "C0481", "title": "F23 cluster — 4 tx / 18h, multi-IP", "outcome": "rejected", "outcomeTone": "crit" },
+      { "id": "C0502", "title": "F23 cluster — burst spend, new account", "outcome": "rejected", "outcomeTone": "crit" },
+      { "id": "C0639", "title": "Multi-IP burst — false positive (traveling family)", "outcome": "approved", "outcomeTone": "low" }
+    ]
+  },
+  {
+    "id": "C004",
+    "user": {
+      "name": "Priya Raman",
+      "initials": "PR",
+      "email": "p.raman@mailco.in",
+      "country": "India",
+      "flag": "🇮🇳",
+      "accountAge": "5 yr 7 mo",
+      "customerSince": "Nov 2020"
+    },
+    "riskScore": 28,
+    "riskLevel": "low",
+    "reason": "Velocity check",
+    "reasonDetail": "Mild velocity uptick — within seasonal norms for this customer.",
+    "status": "Pending",
+    "priority": "low",
+    "flagged": "1h 12m ago",
+    "transactionAmount": "₹38,400",
+    "cluster": null,
+    "clusterLabel": "—",
+    "confidence": 0.41,
+    "aiVerdict": "Likely benign",
+    "aiVerdictTone": "low",
+    "aiSummary": "Mild velocity uptick coincides with Diwali period; pattern is consistent with this customer’s prior November activity.",
+    "sla": "23h",
+    "assignee": null,
+    "queueWait": "1h 12m",
+    "attributes": [],
+    "activity": [],
+    "similar": []
+  },
+  {
+    "id": "C005",
+    "user": {
+      "name": "Tomás Oliveira",
+      "initials": "TO",
+      "email": "t.oliveira@bytego.pt",
+      "country": "Portugal",
+      "flag": "🇵🇹",
+      "accountAge": "8 months",
+      "customerSince": "Oct 2025"
+    },
+    "riskScore": 77,
+    "riskLevel": "high",
+    "reason": "Card testing pattern",
+    "reasonDetail": "12 small declines followed by one larger approved transaction.",
+    "status": "Pending",
+    "priority": "high",
+    "flagged": "22 min ago",
+    "transactionAmount": "€640.00",
+    "cluster": "F09",
+    "clusterLabel": "F09 · card-testing",
+    "confidence": 0.81,
+    "aiVerdict": "Likely fraud — card testing",
+    "aiVerdictTone": "high",
+    "aiSummary": "Classic card-testing pattern: rapid sequence of small declines (€1.00–€2.99) at varied micro-merchants, followed by a single larger successful charge.",
+    "sla": "1h 48m",
+    "assignee": null,
+    "queueWait": "22m",
+    "attributes": [
+      { "name": "Decline count / 1h", "value": "12", "weight": 0.45, "dir": "up" },
+      { "name": "Micro-merchant variety", "value": "8 unique", "weight": 0.28, "dir": "up" },
+      { "name": "Final approved amount", "value": "€640", "weight": 0.17, "dir": "up" },
+      { "name": "Account age", "value": "8 mo", "weight": 0.10, "dir": "up" }
+    ],
+    "activity": [
+      { "time": "15:44", "title": "Card not present — €640 approved", "meta": ["ElectroStore.pt", "IP 188.37.x.x"], "flag": true },
+      { "time": "15:38–15:43", "title": "12 micro-declines (€1–€3)", "meta": ["8 merchants", "same IP"], "flag": true },
+      { "time": "15:35", "title": "Login — known device", "meta": ["IP 188.37.x.x"], "flag": false }
+    ],
+    "similar": [
+      { "id": "C0344", "title": "Card testing — F09, confirmed", "outcome": "rejected", "outcomeTone": "crit" },
+      { "id": "C0411", "title": "Decline burst — false positive (network error)", "outcome": "approved", "outcomeTone": "low" }
+    ]
+  },
+  {
+    "id": "C006",
+    "user": {
+      "name": "Noor Al-Sayed",
+      "initials": "NS",
+      "email": "noor@al-sayed.ae",
+      "country": "UAE",
+      "flag": "🇦🇪",
+      "accountAge": "2 yr 1 mo",
+      "customerSince": "May 2024"
+    },
+    "riskScore": 54,
+    "riskLevel": "med",
+    "reason": "Behavior change",
+    "reasonDetail": "Sudden shift from card-present to online-only purchases over 7 days.",
+    "status": "Pending",
+    "priority": "med",
+    "flagged": "47 min ago",
+    "transactionAmount": "AED 2,940",
+    "cluster": "F14",
+    "clusterLabel": "F14 · behavior-shift",
+    "confidence": 0.52,
+    "aiVerdict": "Inconclusive",
+    "aiVerdictTone": "med",
+    "aiSummary": "Behavior shift is large but not anomalous given customer’s recent travel notification.",
+    "sla": "5h",
+    "assignee": null,
+    "queueWait": "47m",
+    "attributes": [
+      { "name": "Online-only ratio (7d)", "value": "100%", "weight": 0.38, "dir": "up" },
+      { "name": "Travel notice on file", "value": "yes", "weight": 0.30, "dir": "down" },
+      { "name": "Known devices used", "value": "yes", "weight": 0.20, "dir": "down" },
+      { "name": "Amount vs. avg", "value": "1.1×", "weight": 0.12, "dir": "up" }
+    ],
+    "activity": [
+      { "time": "11:20", "title": "Online purchase — AED 980", "meta": ["Amazon.ae", "IP 5.29.x.x"], "flag": false },
+      { "time": "09:45", "title": "Online purchase — AED 1,960", "meta": ["Noon.com", "IP 5.29.x.x"], "flag": true },
+      { "time": "Yesterday", "title": "Travel notice filed", "meta": ["Dubai → London"], "flag": false }
+    ],
+    "similar": [
+      { "id": "C0580", "title": "Behavior shift — travel, cleared", "outcome": "approved", "outcomeTone": "low" }
+    ]
+  },
+  {
+    "id": "C007",
+    "user": {
+      "name": "Emma Wright",
+      "initials": "EW",
+      "email": "emma.w@sumto.uk",
+      "country": "United Kingdom",
+      "flag": "🇬🇧",
+      "accountAge": "11 months",
+      "customerSince": "Jul 2025"
+    },
+    "riskScore": 88,
+    "riskLevel": "crit",
+    "reason": "Account takeover signal",
+    "reasonDetail": "Password reset → email change → wire request within 6 minutes.",
+    "status": "Urgent",
+    "priority": "urgent",
+    "flagged": "8 min ago",
+    "transactionAmount": "£9,400.00",
+    "cluster": "F31",
+    "clusterLabel": "F31 · ato",
+    "confidence": 0.89,
+    "aiVerdict": "Strongly suspected ATO",
+    "aiVerdictTone": "crit",
+    "aiSummary": "Sequence of sensitive account changes followed by an outgoing wire — highly correlated with confirmed account takeover events.",
+    "sla": "44 min",
+    "assignee": null,
+    "queueWait": "8m",
+    "attributes": [
+      { "name": "Sensitive-change sequence", "value": "3 in 6 min", "weight": 0.44, "dir": "up" },
+      { "name": "ATO cluster F31 match", "value": "0.89", "weight": 0.28, "dir": "up" },
+      { "name": "Wire to new beneficiary", "value": "yes", "weight": 0.18, "dir": "up" },
+      { "name": "Account age", "value": "11 mo", "weight": 0.10, "dir": "up" }
+    ],
+    "activity": [
+      { "time": "09:17", "title": "Wire request — £9,400 → new beneficiary", "meta": ["IP 195.62.x.x", "blocked pending review"], "flag": true },
+      { "time": "09:14", "title": "Email address changed", "meta": ["old: emma.w@sumto.uk", "new: em.wright99@proton.me"], "flag": true },
+      { "time": "09:11", "title": "Password reset", "meta": ["IP 195.62.x.x", "link clicked"], "flag": true },
+      { "time": "09:08", "title": "Login attempt — failed (wrong password)", "meta": ["IP 195.62.x.x"], "flag": false }
+    ],
+    "similar": [
+      { "id": "C0612", "title": "ATO — reset + wire, confirmed", "outcome": "rejected", "outcomeTone": "crit" },
+      { "id": "C0588", "title": "ATO F31 — email change + wire", "outcome": "rejected", "outcomeTone": "crit" },
+      { "id": "C0703", "title": "Password reset — legitimate user locked out", "outcome": "approved", "outcomeTone": "low" }
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "F09": {
+    "name": "card-testing",
+    "description": "Rapid sequence of small-value declines at varied merchants, followed by a larger approved transaction. Indicates a stolen card being tested for validity before a cash-out attempt.",
+    "typical_indicators": ["10+ declines in under 1 hour", "micro-amounts €1–€5", "varied merchant categories", "single large approved charge"]
+  },
+  "F11": {
+    "name": "amount-anomaly",
+    "description": "Single transaction substantially above the customer's historical average outgoing. Often seen in invoice fraud, CEO fraud, or authorised push payment scams.",
+    "typical_indicators": ["amount 5× or more vs 90-day avg", "new beneficiary", "wire to low-scrutiny jurisdiction"]
+  },
+  "F14": {
+    "name": "behavior-shift",
+    "description": "Abrupt channel or spend-pattern change inconsistent with the account's history. Can indicate account compromise or authorised fraud under social engineering.",
+    "typical_indicators": ["card-present to online-only switch", "new merchant categories", "spike in transaction frequency"]
+  },
+  "F18": {
+    "name": "device-shift",
+    "description": "Login or transaction from a new device and/or unexpected geographic location. Frequently benign (travel) but also a top ATO entry vector.",
+    "typical_indicators": ["device first-seen", "geo deviation > 500km from usual", "new browser/OS fingerprint"]
+  },
+  "F23": {
+    "name": "burst-multi-IP",
+    "description": "Multiple high-value card-not-present transactions in a short window originating from different IP addresses — a strong indicator of a compromised card or credential being used across a fraud ring's infrastructure.",
+    "typical_indicators": ["3+ distinct IPs in 24h", "5+ high-value CNP transactions", "cash-out merchant categories (gift cards, crypto, top-up)", "young account"]
+  },
+  "F31": {
+    "name": "ato",
+    "description": "Account takeover sequence: credential compromise followed by rapid sensitive-account-change actions (password reset, email change, phone change) and an immediate wire or payment request.",
+    "typical_indicators": ["password reset + contact change within minutes", "new IP", "wire to first-time beneficiary", "sequence completes in under 10 minutes"]
+  }
+}
